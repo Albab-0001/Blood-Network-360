@@ -1,8 +1,11 @@
 <?php
 // Start PHP code for handling form submission
+session_start();
 include './bloodbank/connection.php';
 $title = "Support Us";
 $success_message = $error_message = "";
+// Get current page name for active navigation
+$current_page = basename($_SERVER['PHP_SELF']);
 ?>
 
 <!DOCTYPE html>
@@ -17,34 +20,51 @@ $success_message = $error_message = "";
         /* General Page Styles */
         body {
             font-family: Arial, sans-serif;
-            padding: 20px;
+            padding: 0;
+            margin: 0;
             background-color: white;
         }
-        header {
-            text-align: center;
-            margin-bottom: 20px;
+        body > div {
+            margin: 0;
         }
         header img.logo {
             width: 100px;
-            margin: 10px;
+            height: auto;
+        }
+        header p {
+            margin: 0;
+            padding: 5px 10px;
+        }
+        header form {
+            margin: 0;
+            padding: 5px 10px;
         }
         nav ul {
-            list-style-type: none;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
+            list-style-type: none !important;
+            padding: 0 !important;
+            display: flex !important;
+            justify-content: center !important;
+            background-color: whitesmoke !important;
+            margin: 0 !important;
         }
         nav ul li {
-            display: inline;
+            margin: 0 15px !important;
         }
         nav ul li a {
-            text-decoration: none;
-            color: black;
-            
+            text-decoration: none !important;
+            color: #333 !important;
+            padding: 10px 15px !important;
+            transition: background-color 0.3s, color 0.3s !important;
         }
         nav ul li a:hover {
-            color: orange;
+            background-color: #ff3d3d !important;
+            color: white !important;
+            border-radius: 5px !important;
+        }
+        nav ul li a.active {
+            background-color: #ff3d3d !important;
+            color: white !important;
+            border-radius: 5px !important;
         }
 
         /* Glowing Title */
@@ -64,12 +84,11 @@ $success_message = $error_message = "";
             display: flex;
             justify-content: center;
             margin: 0;
-            font-size: 2rem;
-            font-weight: bold;
         }
         .glowing-title span {
+            font-size: 3rem;
             display: inline-block;
-            animation: glow 2s infinite alternate, bounce 1.5s infinite;
+            /* animation: glow 2s infinite alternate, bounce 1.5s infinite; */
         }
         .glowing-title span:nth-child(1) { color: red; }
         .glowing-title span:nth-child(2) { color: red; }
@@ -152,22 +171,34 @@ $success_message = $error_message = "";
     </style>
 </head>
 <body>
+    <div>
     <header>
-        <div id='logo1'><img src="images/image1.jpg" alt="Logo" class="logo"></div>
+        <div id='logo1'><img src="images/logo4.png" alt="Logo" class="logo"></div>
         <h1 class="glowing-title">
             <span>B</span><span>L</span><span>O</span><span>O</span><span>D</span><span>N</span><span>E</span><span>T</span><span>W</span><span>O</span><span>R</span><span>K</span><span>3</span><span>6</span><span>0</span>
         </h1>
+        <?php
+        if (isset($_SESSION["user"])) {
+            echo "<p>Welcome, " . htmlspecialchars($_SESSION["user"]) . "</p>";
+        } else {
+            echo "<p>Welcome, Guest</p>";
+        }
+        ?>
+        <form method="POST" action="logout.php">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
     </header>
+    </div><br>
 
     <nav>
         <ul>
-            <li><a href="./home.php">Home</a></li>
-            <li><a href="./bloodbank/registrationform.php">Donate Blood</a></li>
-            <li><a href="./appointment.php">Appointment</a></li>
-            <li><a href="./supportus.php">Support Us</a></li>
-            <li><a href="./Aboutus.php">About Us</a></li>
-            <li><a href="./contactus.php">Contact Us</a></li>
-            <li><a href="./bloodbank/view_donors.php">View Donors</a></li>
+            <li><a href="./home.php" class="<?php echo ($current_page == 'home.php') ? 'active' : ''; ?>">Home</a></li>
+            <li><a href="./bloodbank/registrationform.php" class="<?php echo ($current_page == 'registrationform.php') ? 'active' : ''; ?>">Donate Blood</a></li>
+            <li><a href="./appointment.php" class="<?php echo ($current_page == 'appointment.php') ? 'active' : ''; ?>">Appointment</a></li>
+            <li><a href="./supportus.php" class="<?php echo ($current_page == 'supportus.php') ? 'active' : ''; ?>">Support Us</a></li>
+            <li><a href="./Aboutus.php" class="<?php echo ($current_page == 'Aboutus.php') ? 'active' : ''; ?>">About Us</a></li>
+            <li><a href="./contactus.php" class="<?php echo ($current_page == 'contactus.php') ? 'active' : ''; ?>">Contact Us</a></li>
+            <li><a href="./bloodbank/view_donors.php" class="<?php echo ($current_page == 'view_donors.php') ? 'active' : ''; ?>">View Donors</a></li>
         </ul>
     </nav><br>
 

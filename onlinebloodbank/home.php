@@ -1,6 +1,7 @@
 <?php
 session_start();
-
+// Get current page name for active navigation
+$current_page = basename($_SERVER['PHP_SELF']);
 ?>
 <html lang="en">
 <head>
@@ -76,17 +77,61 @@ session_start();
         .question-answer .answer {
             width: 48%; /* Adjusted to leave space between question and answer */
         }
+        header p {
+            margin: 0;
+            padding: 5px 10px;
+        }
+        header form {
+            margin: 0;
+            padding: 5px 10px;
+
+        }
+
+        
+.glowing-title {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.glowing-title span {
+    font-size: 3.2rem;
+    display: inline-block;
+    font-weight: 500;
+    animation: glow 2s infinite alternate, bounce 1.5s infinite;
+}
+.glowing-title span:nth-child(1) { color: red; }
+.glowing-title span:nth-child(2) { color: red; }
+.glowing-title span:nth-child(3) { color: red; }
+.glowing-title span:nth-child(4) { color: red; }
+.glowing-title span:nth-child(5) { color: red; }
+.glowing-title span:nth-child(13) { color: red; }
+.glowing-title span:nth-child(14) { color: red; }
+.glowing-title span:nth-child(15) { color: red; }
+
+
+  
+  
+  
+  
+
+
+        
     </style>
 </head>
 <body>
     <div>
     <header>
-    <div id='logo1'><img src="images/image1.jpg" alt="Logo" class="logo"></div>
+    <div id='logo1'><img src="images/logo4.png" alt="Logo" class="logo"></div>
     <h1 class="glowing-title">
         <span>B</span><span>L</span><span>O</span><span>O</span><span>D</span><span>N</span><span>E</span><span>T</span><span>W</span><span>O</span><span>R</span><span>K</span><span>3</span><span>6</span><span>0</span>
     </h1>
     <?php
-    echo $_SESSION["user"]."<br>";
+    if (isset($_SESSION["user"])) {
+        echo "<p>Welcome, " . htmlspecialchars($_SESSION["user"]) . "</p>";
+    } else {
+        echo "<p>Welcome, Guest</p>";
+    }
     ?>
 
     <form method="POST" action="logout.php">
@@ -96,18 +141,18 @@ session_start();
     </div><br>
     <nav>
         <ul>
-            <li><a href="home.php">Home</a></li>
-            <li><a href="./bloodbank/registrationform.php">Donate Blood</a></li>
-            <li><a href="appointment.php">Appointment</a></li>
-            <li><a href="supportus.php">Support Us</a></li>
-            <li><a href="Aboutus.php">About Us</a></li>
-            <li><a href="contactus.php">Contact Us</a></li>
-            <li><a href="./bloodbank/view_donors.php">View Donors</a></li>
+            <li><a href="home.php" class="<?php echo ($current_page == 'home.php') ? 'active' : ''; ?>">Home</a></li>
+            <li><a href="./bloodbank/registrationform.php" class="<?php echo ($current_page == 'registrationform.php') ? 'active' : ''; ?>">Donate Blood</a></li>
+            <li><a href="appointment.php" class="<?php echo ($current_page == 'appointment.php') ? 'active' : ''; ?>">Appointment</a></li>
+            <li><a href="supportus.php" class="<?php echo ($current_page == 'supportus.php') ? 'active' : ''; ?>">Support Us</a></li>
+            <li><a href="Aboutus.php" class="<?php echo ($current_page == 'Aboutus.php') ? 'active' : ''; ?>">About Us</a></li>
+            <li><a href="contactus.php" class="<?php echo ($current_page == 'contactus.php') ? 'active' : ''; ?>">Contact Us</a></li>
+            <li><a href="./bloodbank/view_donors.php" class="<?php echo ($current_page == 'view_donors.php') ? 'active' : ''; ?>">View Donors</a></li>
 
         </ul>
     </nav><br>
     
-    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="1500">
+    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
         <div class="carousel-indicators">
             <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
             <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>

@@ -8,9 +8,13 @@ body {
 header {
     background-color: lightsalmon;
     color: white;
-    padding: 5px 5px;
+    padding: 10px 15px;
     display: flex;
     align-items: center;
+    min-height: 80px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    box-sizing: border-box;
 }
 
 .logo {
@@ -19,10 +23,28 @@ header {
     margin-right: 0px;
 }
 
+#logo1 {
+    flex-shrink: 0;
+}
+
 h1 {
     flex-grow: 1;
     text-align: center; 
     margin: 0;
+    min-width: 0;
+}
+
+header p {
+    color: white;
+    margin: 0;
+    padding: 5px 10px;
+    flex-shrink: 0;
+}
+
+header form {
+    margin: 0;
+    padding: 5px 10px;
+    flex-shrink: 0;
 }
 
 nav ul {
@@ -30,6 +52,7 @@ nav ul {
     padding: 0;
     display: flex;
     justify-content: center;
+    background-color: whitesmoke;
     margin: 0;
 }
 
@@ -45,6 +68,12 @@ nav ul li a {
 }
 
 nav ul li a:hover {
+    background-color: #ff3d3d;
+    color: white;
+    border-radius: 5px;
+}
+
+nav ul li a.active {
     background-color: #ff3d3d;
     color: white;
     border-radius: 5px;
@@ -78,15 +107,18 @@ footer {
 
 
 .glowing-title {
+    flex-grow: 1;
+    text-align: center;
+    margin: 0;
+    min-width: 0;
     display: flex;
     justify-content: center;
-    margin: 0;
 }
 
 .glowing-title span {
-    font-size: rem;
+    font-size: 3rem;
     display: inline-block;
-    animation: glow 2s infinite alternate, bounce 1.5s infinite;
+    /* animation: glow 2s infinite alternate, bounce 1.5s infinite; */
 }
 .glowing-title span:nth-child(1) { color: red; }
 .glowing-title span:nth-child(2) { color: red; }

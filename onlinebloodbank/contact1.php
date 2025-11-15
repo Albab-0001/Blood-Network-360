@@ -107,7 +107,7 @@ ul {
 }
 
 .glowing-title span {
-    font-size: rem;
+    font-size: 2rem;
     display: inline-block;
     animation: glow 2s infinite alternate, bounce 1.5s infinite;
 }

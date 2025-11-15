@@ -1,6 +1,35 @@
 <?php
 // Start the session at the beginning of the file
 session_start();
+// Include database connection
+include './bloodbank/connection.php';
+// Get current page name for active navigation
+$current_page = basename($_SERVER['PHP_SELF']);
+$success_message = $error_message = "";
+
+// Handle form submission
+if(isset($_POST['submit_contact'])){
+    $name = mysqli_real_escape_string($con, $_POST['name']);
+    $email = mysqli_real_escape_string($con, $_POST['email']);
+    $phone = mysqli_real_escape_string($con, $_POST['phone']);
+    $message = mysqli_real_escape_string($con, $_POST['message']);
+    
+    $query = "INSERT INTO contactus(name, email, phone, message) VALUES ('$name', '$email', '$phone', '$message')";
+    $result = mysqli_query($con, $query);
+    
+    if($result){
+        // Clear form data by redirecting to avoid resubmission
+        header("Location: contactus.php?success=1");
+        exit();
+    } else {
+        $error_message = "Oops! Something went wrong. Please try again.";
+    }
+}
+
+// Display success message if redirected
+if(isset($_GET['success']) && $_GET['success'] == 1){
+    $success_message = "Message submitted successfully! We'll get back to you soon.";
+}
 ?>
 
 <!DOCTYPE html>
@@ -14,10 +43,14 @@ session_start();
     /* General styles */
     body {
       font-family: Arial, sans-serif;
-      padding: 20px;
+      padding: 0;
+      margin: 0;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+    }
+    body > div {
+      margin: 0;
     }
 
     .container {
@@ -133,9 +166,10 @@ session_start();
     }
 
     .glowing-title span {
-      font-size: 2rem;
+      font-size: 3rem;
       display: inline-block;
-      animation: glow 2s infinite alternate;
+      /* animation: glow 2s infinite alternate, bounce 1.5s infinite; */
+      
     }
 
     .glowing-title span:nth-child(1) { color: red; }
@@ -146,15 +180,23 @@ session_start();
     .glowing-title span:nth-child(13) { color: red; }
     .glowing-title span:nth-child(14) { color: red; }
     .glowing-title span:nth-child(15) { color: red; }
+    header p {
+      margin: 0;
+      padding: 5px 10px;
+    }
+    header form {
+      margin: 0;
+      padding: 5px 10px;
+    }
   </style>
 </head>
 <body>
+  <div>
   <header>
-    <div id="logo1"><img src="images/image1.jpg" alt="Logo" class="logo"></div>
+    <div id="logo1"><img src="images/logo4.png" alt="Logo" class="logo"></div>
     <h1 class="glowing-title">
       <span>B</span><span>L</span><span>O</span><span>O</span><span>D</span><span>N</span><span>E</span><span>T</span><span>W</span><span>O</span><span>R</span><span>K</span><span>3</span><span>6</span><span>0</span>
     </h1>
-
     <?php
       if (isset($_SESSION["user"])) {
           echo "<p>Welcome, " . htmlspecialchars($_SESSION["user"]) . "</p>";
@@ -162,21 +204,20 @@ session_start();
           echo "<p>Welcome, Guest</p>";
       }
     ?>
-
     <form method="POST" action="logout.php">
       <button type="submit" class="btn btn-danger">Logout</button>
     </form>
   </header>
-  <br>
+  </div><br>
   <nav>
     <ul>
-      <li><a href="home.php">Home</a></li>
-      <li><a href="./bloodbank/registrationform.php">Donate Blood</a></li>
-      <li><a href="appointment.php">Appointment</a></li>
-      <li><a href="supportus.php">Support Us</a></li>
-      <li><a href="Aboutus.php">About Us</a></li>
-      <li><a href="contactus.php">Contact Us</a></li>
-      <li><a href="./bloodbank/view_donors.php">View Donors</a></li>
+      <li><a href="home.php" class="<?php echo ($current_page == 'home.php') ? 'active' : ''; ?>">Home</a></li>
+      <li><a href="./bloodbank/registrationform.php" class="<?php echo ($current_page == 'registrationform.php') ? 'active' : ''; ?>">Donate Blood</a></li>
+      <li><a href="appointment.php" class="<?php echo ($current_page == 'appointment.php') ? 'active' : ''; ?>">Appointment</a></li>
+      <li><a href="supportus.php" class="<?php echo ($current_page == 'supportus.php') ? 'active' : ''; ?>">Support Us</a></li>
+      <li><a href="Aboutus.php" class="<?php echo ($current_page == 'Aboutus.php') ? 'active' : ''; ?>">About Us</a></li>
+      <li><a href="contactus.php" class="<?php echo ($current_page == 'contactus.php') ? 'active' : ''; ?>">Contact Us</a></li>
+      <li><a href="./bloodbank/view_donors.php" class="<?php echo ($current_page == 'view_donors.php') ? 'active' : ''; ?>">View Donors</a></li>
     </ul>
   </nav><br>
 
@@ -190,30 +231,33 @@ session_start();
           </p>
         </div>
 
-        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="6eb4915c-953a-44ff-bd18-cd3c07f39feb" />
-          <input type="hidden" name="subject" value="New Contact Form Submission from Web3Forms" />
-          <input type="hidden" name="from_name" value="My Website" />
+        <!-- Success/Error Message -->
+        <?php if (!empty($success_message)): ?>
+          <p style="color: green; text-align: center; padding: 10px; background-color: #d4edda; border-radius: 5px; margin-bottom: 20px;"><?php echo $success_message; ?></p>
+        <?php elseif (!empty($error_message)): ?>
+          <p style="color: red; text-align: center; padding: 10px; background-color: #f8d7da; border-radius: 5px; margin-bottom: 20px;"><?php echo $error_message; ?></p>
+        <?php endif; ?>
 
+        <form class="contact-form" action="" method="POST">
           <div class="form-group-container">
             <div class="form-group">
               <label for="name" class="form-label">Name</label>
-              <input id="name" name="name" class="form-input" placeholder="Your name" type="text" />
+              <input id="name" name="name" class="form-input" placeholder="Your name" type="text" required />
             </div>
             <div class="form-group">
               <label for="email" class="form-label">Email</label>
-              <input id="email" name="email" class="form-input" placeholder="Your email" type="email" />
+              <input id="email" name="email" class="form-input" placeholder="Your email" type="email" required />
             </div>
             <div class="form-group">
               <label for="phone" class="form-label">Phone</label>
-              <input id="phone" name="phone" class="form-input" placeholder="+1 (234) 56789" type="text" />
+              <input id="phone" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX" type="text" required />
             </div>
             <div class="form-group">
               <label for="message" class="form-label">Message</label>
-              <textarea class="form-textarea" id="message" name="message" placeholder="Your message"></textarea>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Your message" required></textarea>
             </div>
           </div>
-          <button class="form-submit" type="submit">Send Message</button>
+          <button class="form-submit" type="submit" name="submit_contact">Send Message</button>
         </form>
       </section>
     </div>
